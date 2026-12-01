@@ -51,6 +51,37 @@ with the most recent form submission, show me the result, then publish the
 workflow as private and enabled.
 ```
 
+## Workflow source
+
+[`workflow/workflow.ts`](workflow/workflow.ts) is the source of a working version
+of this workflow, built from the prompt above. It's a Zapier durable workflow
+(Next Gen Zap) written in TypeScript. Account-specific IDs are replaced with
+`<PLACEHOLDERS>`.
+
+Use it to see how the workflow is built, or hand it to Claude with Zapier MCP and
+ask it to recreate the workflow in your account. Before publishing:
+
+1. Replace `<YOUR_CALENDAR_ID>`, `<YOUR_EVENT_ID>`, `<YOUR_EVENT_NAME>`, and
+   `<YOUR_SPREADSHEET_ID>`.
+2. Update `FIELDS` to match your Jotform field labels.
+3. Set the trigger to **Jotform › New Submission** with your form ID.
+4. Bind the `calendar_demo` and `sheets_demo` connection aliases to your own
+   Google Calendar and Google Sheets connections.
+
+The Sheets step writes to columns A–Y in this order:
+
+| Col | Header | Col | Header | Col | Header |
+|---|---|---|---|---|---|
+| A | Submission ID | J | Guest First Name | S | Card Last 4 |
+| B | Submitted At | K | Guest Last Name | T | Payment Charged |
+| C | First Name | L | Guest Email | U | Event |
+| D | Last Name | M | Product | V | Event Start |
+| E | Email | N | Payment Total | W | Attendees Added |
+| F | Phone | O | Currency | X | Registration Status |
+| G | Job Title | P | Payment Processor | Y | Registered At |
+| H | Company | Q | Transaction ID | | |
+| I | Guest Invited | R | Stripe Customer ID | | |
+
 ## Notes
 - **Test side effects:** The test run adds a real row to your sheet and sends real
   calendar invites to the test submission's emails. Use test data.
